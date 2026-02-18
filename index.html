@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Saniya Chaudhary</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;1,700&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --gold: #d4af37;
+            --soft-pink: #ffafcc;
+            --deep-rose: #ff4d6d;
+            --cream: #fffbff;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+        }
+
+        /* Background Decorations */
+        .decoration-layer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 100;
+        }
+
+        .flower {
+            position: absolute; color: var(--deep-rose);
+            animation: rain linear forwards;
+        }
+
+        .confetti {
+            position: absolute; width: 10px; height: 10px;
+            animation: rain linear forwards;
+        }
+
+        @keyframes rain {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Page Transitions */
+        .page {
+            position: absolute; width: 100%; height: 100%;
+            display: none; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center; padding: 20px; box-sizing: border-box;
+            background: radial-gradient(circle, #ffffff 0%, #ffe5ec 100%);
+        }
+
+        .active { display: flex; animation: fadeIn 1s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Typography */
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: var(--deep-rose); margin-bottom: 10px; }
+        .handwriting { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: #590d22; }
+        .message-box {
+            max-width: 600px; padding: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid var(--soft-pink);
+            border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            line-height: 1.8; color: #333;
+        }
+
+        /* Elements */
+        .cake { font-size: 100px; margin: 20px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        .btn {
+            margin-top: 30px; padding: 15px 40px;
+            background: var(--deep-rose); color: white;
+            border: none; border-radius: 50px; cursor: pointer;
+            font-weight: bold; font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: 0.3s; z-index: 101;
+        }
+        .btn:hover { transform: scale(1.05); background: #c9184a; }
+
+        /* Final Gift */
+        #gift-box { font-size: 150px; cursor: pointer; display: none; z-index: 200; }
+        .gift-message { display: none; }
+        
+        .firework {
+            position: absolute; width: 4px; height: 4px; border-radius: 50%;
+            pointer-events: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="decoration-layer" id="decorations"></div>
+
+    <!-- PAGE 1: INTRO -->
+    <div id="page1" class="page active">
+        <h1>Happy Birthday <br> Saniya Chaudhary! 🎂✨❤️</h1>
+        <p class="handwriting">"To the most special girl in the universe..."</p>
+        <div class="cake">🎂</div>
+        <p>You make every day brighter just by existing.</p>
+        <button class="btn" onclick="nextPage(1)">Open My Heart ➔</button>
+    </div>
+
+    <!-- PAGE 2: PROMISE -->
+    <div id="page2" class="page">
+        <h1>My Promise to You</h1>
+        <div class="message-box">
+            Sanii, on this special day, I want to make a promise to you. I promise to be your strength when you feel weak, your smile when you are sad, and your constant support through every high and low life throws at us. I promise to cherish every moment we spend together and to never stop showing you how much you mean to me. Our journey has just begun, and I vow to fill your life with respect, laughter, and an endless amount of love. You are my forever promise, and I am yours today, tomorrow, and always. 💍✨
+        </div>
+        <button class="btn" onclick="nextPage(2)">Next Page ➔</button>
+    </div>
+
+    <!-- PAGE 3: MESSAGE -->
+    <div id="page3" class="page">
+        <h1>For My Saniya</h1>
+        <div class="message-box handwriting">
+            My dearest Saniya, every time I look into your eyes, I see a future that is brighter than any star in the sky. You have a way of making the simplest moments feel extraordinary. Your kindness, your laugh, and your beautiful soul are the greatest gifts I have ever received. I want to spend every birthday of yours making sure you feel like the queen you truly are. 🌹💖
+        </div>
+        <button class="btn" onclick="nextPage(3)">Continue ➔</button>
+    </div>
+
+    <!-- PAGE 4: MEMORY -->
+    <div id="page4" class="page">
+        <h1>Special Memories</h1>
+        <div class="message-box">
+            Looking back at our time together, one of my favorite memories is the way the world seemed to stop when you smiled at me for the first time. Whether it was a simple walk, a shared laugh over a silly joke, or just sitting in silence, every second with you is etched into my heart. I remember exactly how I felt the moment I realized you were the one. These memories are just the beginning of a lifetime of beautiful chapters we will write together, hand in hand. I cherish us more than anything. 📸💕
+        </div>
+        <button class="btn" onclick="nextPage(4)">Wait, there's more... ➔</button>
+    </div>
+
+    <!-- PAGE 5: PROPOSAL -->
+    <div id="page5" class="page">
+        <h1 class="handwriting" id="final-title">Sanii, I have a question...</h1>
+        <h2 style="font-size: 2rem;">Wanna be mine forever?</h2>
+        <div id="choice-buttons">
+            <button class="btn" style="background: #2ecc71;" onclick="startSurprise()">YES! ❤️</button>
+            <button class="btn" style="background: #888;" id="no-btn" onmouseover="moveNo()">No</button>
+        </div>
+
+        <div id="gift-box" onclick="openGift()">🎁</div>
+
+        <div id="final-message" class="gift-message">
+            <h1 class="handwriting">My Greatest Gift is You!</h1>
+            <div class="message-box">
+                Happy Birthday Sanii! You’ve made me the happiest person by saying Yes! This gift box represents my heart—it's always open for you. May your year be filled with as much joy as you've given me today. I love you! 💖✨🌟
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Raining Flowers and Confetti
+        function createDecoration() {
+            const container = document.getElementById('decorations');
+            const items = ['🌸', '🌹', '🌷', '✨', '💖', '🎈'];
+            const colors = ['#ffafcc', '#ff4d6d', '#ffb3c1', '#fb6f92', '#ffc2d1'];
+            
+            for (let i = 0; i < 5; i++) {
+                const dec = document.createElement('div');
+                const isFlower = Math.random() > 0.5;
+                
+                if(isFlower) {
+                    dec.innerHTML = items[Math.floor(Math.random() * items.length)];
+                    dec.className = 'flower';
+                    dec.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                } else {
+                    dec.className = 'confetti';
+                    dec.style.background = colors[Math.floor(Math.random() * colors.length)];
+                }
+
+                dec.style.left = Math.random() * 100 + 'vw';
+                dec.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                dec.style.opacity = Math.random();
+                
+                container.appendChild(dec);
+                setTimeout(() => dec.remove(), 5000);
+            }
+        }
+        setInterval(createDecoration, 300);
+
+        // Page Navigation
+        function nextPage(current) {
+            document.getElementById('page' + current).classList.remove('active');
+            document.getElementById('page' + (current + 1)).classList.add('active');
+            createFireworkBlast();
+        }
+
+        // Firework Effect
+        function createFireworkBlast() {
+            for(let i=0; i<15; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    spawnFirework(x, y);
+                }, i * 100);
+            }
+        }
+
+        function spawnFirework(x, y) {
+            for (let i = 0; i < 20; i++) {
+                const f = document.createElement('div');
+                f.className = 'firework';
+                f.style.left = x + 'px';
+                f.style.top = y + 'px';
+                f.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                document.body.appendChild(f);
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 100 + 50;
+                
+                const anim = f.animate([
+                    { transform: 'translate(0,0)', opacity: 1 },
+                    { transform: `translate(${Math.cos(angle)*velocity}px, ${Math.sin(angle)*velocity}px)`, opacity: 0 }
+                ], { duration: 1000, easing: 'ease-out' });
+                
+                anim.onfinish = () => f.remove();
+            }
+        }
+
+        // No Button moves away
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            btn.style.position = 'absolute';
+            btn.style.top = Math.random() * 80 + 'vh';
+            btn.style.left = Math.random() * 80 + 'vw';
+        }
+
+        // Final Surprise
+        function startSurprise() {
+            document.getElementById('choice-buttons').style.display = 'none';
+            document.getElementById('final-title').innerText = "Yay! Open your gift!";
+            const gift = document.getElementById('gift-box');
+            gift.style.display = 'block';
+            gift.animate([
+                { transform: 'translateY(-100vh)' },
+                { transform: 'translateY(0)' }
+            ], { duration: 1000, easing: 'bounce' });
+        }
+
+        function openGift() {
+            document.getElementById('gift-box').style.display = 'none';
+            document.getElementById('final-message').style.display = 'block';
+            document.getElementById('final-title').style.display = 'none';
+            
+            // Mega Blast
+            for(let i=0; i<30; i++) {
+                setTimeout(createFireworkBlast, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
